@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkillBridge AI - Coach Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chat-container {
+            height: calc(100vh - 128px);
+        }
+        @media (min-width: 768px) {
+            .chat-container {
+                height: calc(100vh - 64px);
+            }
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .message-bubble-ai {
+            border-bottom-left-radius: 4px;
+        }
+        .message-bubble-user {
+            border-bottom-right-radius: 4px;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#eeefff",
+                        "secondary": "#565e74",
+                        "surface": "#faf8ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d9d9e5",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f0fb",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#bc4800",
+                        "outline": "#737686",
+                        "on-background": "#191b23",
+                        "secondary-fixed": "#dae2fd",
+                        "on-primary-fixed": "#00174b",
+                        "primary-container": "#2563eb",
+                        "tertiary-fixed": "#ffdbcd",
+                        "secondary-container": "#dae2fd",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-surface-variant": "#434655",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-low": "#f3f3fe",
+                        "on-tertiary-container": "#ffede6",
+                        "primary": "#004ac6",
+                        "outline-variant": "#c3c6d7",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-tint": "#0053db",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-highest": "#e1e2ed",
+                        "surface-bright": "#faf8ff",
+                        "tertiary": "#943700",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#ededf9",
+                        "surface-container-high": "#e7e7f3",
+                        "on-surface": "#191b23",
+                        "background": "#faf8ff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "surface-variant": "#e1e2ed",
+                        "inverse-surface": "#2e3039"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "lg": "24px",
+                        "container-max": "1280px",
+                        "3xl": "64px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-surface border-b border-outline-variant shadow-none">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a person with a warm smile, wearing business casual attire, set against a clean, softly lit office environment. The lighting is bright and modern, using high-key tones and a professional corporate color palette of soft grays and blues to signify trust and expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1HtNIs4Pz7fpz0uSAutzoW3T1m50m_S1o08gR3SDgO2XiBC818959KAIbngECyS_agDxo3fmgbS5UTXR8Xc3wdpYIo1vo_S_4Hi_r5oFl5M0NK2urcui-HcyAOnjUpdqxt4f8emKZmoMH3ds5-tTXjmXq2AgMAMDWdo6-xOqvktO1Y3y0_C3HrbrZa1xr_vRgoQ4cP4K9nv0jLkFO4yE2T4ypgJTyy8uzlLb5543V5Qk4Br98y7ia8p8etB04PNFtGOMBT-bm5Rrc"/>
+</div>
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary">SkillBridge AI</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<div class="flex h-screen pt-16">
+<!-- NavigationDrawer (Desktop) -->
+<aside class="hidden md:flex flex-col h-full py-lg bg-surface-container-low w-80 shadow-xl border-r border-outline-variant">
+<div class="px-lg pb-xl flex flex-col gap-xs">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm font-bold text-primary">Alex Morgan</h2>
+<p class="text-label-md font-label-md text-on-surface-variant">Skill Level: Senior</p>
+</div>
+<nav class="flex-1 flex flex-col gap-unit">
+<a class="flex items-center gap-md px-lg py-sm text-on-surface-variant hover:bg-surface-container-high rounded-r-full mr-4 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="text-label-md font-label-md">Learning Roadmap</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-on-surface-variant hover:bg-surface-container-high rounded-r-full mr-4 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-label-md font-label-md">Resume Builder</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-on-surface-variant hover:bg-surface-container-high rounded-r-full mr-4 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="workspace_premium">workspace_premium</span>
+<span class="text-label-md font-label-md">Premium Upgrade</span>
+</a>
+<div class="mt-auto">
+<a class="flex items-center gap-md px-lg py-sm text-on-surface-variant hover:bg-surface-container-high rounded-r-full mr-4 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Chat Content -->
+<main class="flex-1 relative flex flex-col bg-surface overflow-hidden">
+<!-- Background Mesh Gradient -->
+<div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
+
+</div>
+<!-- Chat History Area -->
+<div class="chat-container relative z-10 flex-1 overflow-y-auto px-gutter py-xl flex flex-col gap-lg" id="chat-history">
+<!-- AI Welcome -->
+<div class="flex flex-col gap-sm max-w-[85%] md:max-w-[70%]">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[18px]" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">AI Coach</span>
+<span class="text-[10px] text-outline">10:02 AM</span>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant message-bubble-ai">
+<p class="text-body-md font-body-md text-on-surface">Hello Alex! I've analyzed your recent career progress. You're currently performing at a **Senior level** in Cloud Architecture. Would you like to review your roadmap or prep for an upcoming leadership interview?</p>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex flex-col gap-sm max-w-[85%] md:max-w-[70%] self-end items-end">
+<div class="flex items-center gap-sm">
+<span class="text-[10px] text-outline">10:04 AM</span>
+<span class="text-label-sm font-label-sm text-secondary">You</span>
+</div>
+<div class="bg-primary text-white p-lg rounded-xl shadow-sm message-bubble-user">
+<p class="text-body-md font-body-md">I'm interested in moving towards a Principal Architect role. What are the key skill gaps I should focus on this quarter?</p>
+</div>
+</div>
+<!-- AI Analysis Response -->
+<div class="flex flex-col gap-sm max-w-[85%] md:max-w-[70%]">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[18px]" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">AI Coach</span>
+<span class="text-[10px] text-outline">10:05 AM</span>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant message-bubble-ai space-y-md">
+<p class="text-body-md font-body-md text-on-surface">Great ambition! Based on industry benchmarks for **Principal Architects**, here are your primary focus areas:</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+<div class="p-md bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="text-label-sm font-label-sm text-primary uppercase mb-xs">Architecture</p>
+<p class="text-body-sm font-body-sm font-semibold">Distributed Systems Design</p>
+</div>
+<div class="p-md bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="text-label-sm font-label-sm text-tertiary uppercase mb-xs">Leadership</p>
+<p class="text-body-sm font-body-sm font-semibold">Strategic Roadmapping</p>
+</div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Shall we look at specific courses to bridge these gaps?</p>
+</div>
+</div>
+</div>
+<!-- Quick Action Buttons -->
+<div class="relative z-10 px-gutter pb-sm flex flex-wrap gap-sm overflow-x-auto no-scrollbar">
+<button class="whitespace-nowrap flex items-center gap-sm px-lg py-2 bg-white border border-outline-variant rounded-full text-label-md font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+                    Review my resume
+                </button>
+<button class="whitespace-nowrap flex items-center gap-sm px-lg py-2 bg-white border border-outline-variant rounded-full text-label-md font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="forum">forum</span>
+                    Interview prep
+                </button>
+<button class="whitespace-nowrap flex items-center gap-sm px-lg py-2 bg-white border border-outline-variant rounded-full text-label-md font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="trending_up">trending_up</span>
+                    What's next?
+                </button>
+</div>
+<!-- Input Bar -->
+<div class="relative z-10 p-gutter bg-surface">
+<div class="max-w-container-max mx-auto glass-panel rounded-2xl p-sm flex items-center gap-sm shadow-lg">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-body-md text-on-surface placeholder:text-outline py-2" placeholder="Ask your AI coach anything..." type="text"/>
+<div class="flex items-center gap-xs pr-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<button class="w-10 h-10 flex items-center justify-center bg-primary text-white rounded-xl hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-sm py-2 pb-safe bg-surface border-t border-outline-variant rounded-t-xl shadow-md">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-label-sm font-label-sm">Skills</span>
+</a>
+<!-- ACTIVE TAB: Coach -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="text-label-sm font-label-sm">Coach</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="text-label-sm font-label-sm">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple chat interaction logic
+        const input = document.querySelector('input');
+        const sendBtn = document.querySelector('[data-icon="send"]').parentElement;
+        const chatHistory = document.getElementById('chat-history');
+
+        function sendMessage() {
+            const text = input.value.trim();
+            if (text === '') return;
+
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            // Create User Message
+            const userMsg = `
+                <div class="flex flex-col gap-sm max-w-[85%] md:max-w-[70%] self-end items-end opacity-0 translate-y-4 transition-all duration-300" id="latest-msg">
+                    <div class="flex items-center gap-sm">
+                        <span class="text-[10px] text-outline">${time}</span>
+                        <span class="text-label-sm font-label-sm text-secondary">You</span>
+                    </div>
+                    <div class="bg-primary text-white p-lg rounded-xl shadow-sm message-bubble-user">
+                        <p class="text-body-md font-body-md">${text}</p>
+                    </div>
+                </div>
+            `;
+            chatHistory.insertAdjacentHTML('beforeend', userMsg);
+            
+            // Animation trigger
+            requestAnimationFrame(() => {
+                const latest = document.getElementById('latest-msg');
+                latest.classList.remove('opacity-0', 'translate-y-4');
+                latest.removeAttribute('id');
+            });
+
+            input.value = '';
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+
+            // Fake AI typing response
+            setTimeout(() => {
+                const aiMsg = `
+                    <div class="flex flex-col gap-sm max-w-[85%] md:max-w-[70%] opacity-0 translate-y-4 transition-all duration-300" id="ai-reply">
+                        <div class="flex items-center gap-sm">
+                            <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+                                <span class="material-symbols-outlined text-white text-[18px]" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+                            </div>
+                            <span class="text-label-sm font-label-sm text-secondary">AI Coach</span>
+                            <span class="text-[10px] text-outline">${time}</span>
+                        </div>
+                        <div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant message-bubble-ai">
+                            <p class="text-body-md font-body-md text-on-surface italic">Thinking...</p>
+                        </div>
+                    </div>
+                `;
+                chatHistory.insertAdjacentHTML('beforeend', aiMsg);
+                requestAnimationFrame(() => {
+                    const ai = document.getElementById('ai-reply');
+                    ai.classList.remove('opacity-0', 'translate-y-4');
+                    ai.removeAttribute('id');
+                    chatHistory.scrollTop = chatHistory.scrollHeight;
+                });
+            }, 800);
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body></html>
